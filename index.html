@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Smart Recruitment System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>RecruitAI</h2>
+    <p class="menu-title">MENU</p>
+    <a class="active" href="#">Dashboard</a>
+    <a href="#candidates">Candidates</a>
+    <a href="#jobs">Job Openings</a>
+    <a href="#schedule">Interviews</a>
+</div>
+
+<div class="main">
+    <header>
+        <div>
+            <h1>Recruitment Dashboard</h1>
+            <p>Manage your hiring process in one place.</p>
+        </div>
+        <button onclick="showForm()">+ Add Candidate</button>
+    </header>
+
+    <section class="stats">
+        <div class="stat-card">
+            <p>Total Candidates</p>
+            <h2 id="total">0</h2>
+        </div>
+        <div class="stat-card">
+            <p>Shortlisted</p>
+            <h2 id="shortlisted">0</h2>
+        </div>
+        <div class="stat-card">
+            <p>Interviews</p>
+            <h2 id="interviews">0</h2>
+        </div>
+        <div class="stat-card">
+            <p>Selected</p>
+            <h2 id="selected">0</h2>
+        </div>
+    </section>
+
+    <section class="panel" id="jobs">
+        <h2>Job Openings</h2>
+        <div class="jobs">
+            <div class="job">
+                <h3>Frontend Developer</h3>
+                <p>HTML, CSS, JavaScript</p>
+            </div>
+            <div class="job">
+                <h3>Python Developer</h3>
+                <p>Python, SQL, Django</p>
+            </div>
+            <div class="job">
+                <h3>UI/UX Designer</h3>
+                <p>Figma, Design, Creativity</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="panel" id="candidates">
+        <div class="table-heading">
+            <h2>Candidate Management</h2>
+            <input type="text" id="search" placeholder="Search candidates..." oninput="renderCandidates()">
+        </div>
+
+        <div class="form" id="candidateForm" style="display:none;">
+            <input id="name" placeholder="Candidate Name">
+            <input id="email" type="email" placeholder="Email">
+            <input id="skills" placeholder="Skills (HTML, CSS, JavaScript)">
+            <select id="status">
+                <option>Applied</option>
+                <option>Shortlisted</option>
+                <option>Interview</option>
+                <option>Selected</option>
+            </select>
+            <button onclick="addCandidate()">Save Candidate</button>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Skills</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="candidateList"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="panel" id="schedule">
+        <h2>Interview Schedule</h2>
+        <p>Track candidates marked for interviews in the Candidate Management section.</p>
+    </section>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
